@@ -14,6 +14,7 @@ const FXP = /^(Portfolio|Class|Allocation|Goal)$/;
 function tweak(key, r) {
   const i = key.indexOf(':'), n = i < 0 ? key : key.slice(0, i), a = i < 0 ? '' : key.slice(i + 1);
   if (TW[n]) { const t = document.createElement('template'); t.innerHTML = r.html; TW[n](t.content, a, r); r.html = t.innerHTML; }
+  if (r.cut) { const t = document.createElement('template'); t.innerHTML = r.html; [...t.content.querySelectorAll('[data-sec-id],[data-in]')].forEach(e => { if ((e.dataset.secId || e.dataset.in) !== r.cut) e.remove(); }); r.html = t.innerHTML; }
   if (S.cur !== 'INR' && FXP.test(n)) { r.html = fxH(r.html); const m = r.mount; r.mount = el => { if (m && S.cur === 'INR') m(el); }; }
   return r;
 }
@@ -69,7 +70,7 @@ FL.usbank.steps = () => [...UBK[S.bnk], ...UB0.slice(2)];
 /* ---- Funds ---- */
 TW.Funds = t => {
   const top = t.querySelector('[data-sec-id="mf"]');
-  if (S.launch) add(top, 'beforebegin', bar('sparkle', 'New: Quality 30 Index Fund', 'Opens 4 January. It has no track record yet', 'Read', 'Nfo').replace('margin:', ''));
+  if (S.launch) add(top, 'beforebegin', '<div data-in="mf" class="mt20">' + bar('sparkle', 'New: Quality 30 Index Fund', 'Opens 4 January. It has no track record yet', 'Read', 'Nfo').replace('margin:', '') + '</div>');
   if (isNew() || S.user === 'billions' || S.t_mf === true) return;
   const n = rowBy(t, 'See how my funds are doing'); if (!n) return;
   n.outerHTML = S.t_mf === 'fetch' ? `<div class="note b mt16">${ic('arrows-clockwise')}<span>Fetching your funds from MF Central. Usually two minutes.</span></div>` : nav('link-simple', 'Bring in the funds you own', 'See them against their own benchmarks', 'Flow:mf');
