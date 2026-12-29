@@ -6,7 +6,7 @@ const ASSETS = [ // id, name, icon, value, today %, where it can be bought on Bi
   ['sup','Startups','rocket-launch',24.2*L,0,'bn',{alt:24.2}], ['gold','Gold','coins',23.9*L,-.21,'ext',{gold:23.9}], ['bank','Bank accounts','bank',18.8*L,0,'ext',{cash:18.8}], ['sif','SIFs','scales',14.4*L,.12,'ext',{alt:14.4}],
   ['fd','Fixed deposits','lock-simple',9.7*L,.02,'ext',{debt:9.7}], ['pre','Pre-IPO','hourglass',9.6*L,0,'bn',{alt:9.6}], ['bond','Bonds','file-text',4*L,.02,'ext',{debt:4}]
 ].map(([id,name,icon,v,p,src,bk]) => ({ id,name,icon,v,p,src,bk }));
-const assets = () => isNew() ? [] : ASSETS.filter(a => S.user === 'full' || a.src === 'bn');
+const assets = () => isNew() ? [] : ASSETS.filter(a => S.user === 'billions' ? a.src === 'bn' : (S.user === 'full' || a.src === 'ext') && tracked(a.id));
 const total = () => assets().reduce((t,a) => t + a.v, 0);
 const today = () => assets().reduce((t,a) => t + a.v * a.p / 100, 0) * (S.mood === 'down' ? -1.6 : S.mood === 'flat' ? .06 : 1);
 const todayP = () => total() ? today() / total() * 100 : 0;

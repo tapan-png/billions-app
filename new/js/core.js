@@ -2,7 +2,11 @@
 const DEF = { phase:1, club:true, clubPh:1, stw:0, ov:{}, rm:'ready', rmDeal:true, rmPms:true,
   user:'full', alloc:'none', acc:false, aif:'none', esop:'tracked', fam:'joined', demat:true, tier:'platinum',
   mkt:'open', mood:'up', time:'auto', us:'added', aa:'active', orders:false, hide:false, offer:'showing', call:'none',
-  net:'normal', loader:'normal', nri:false, evt:'open', milestone:false, queue:false };
+  net:'normal', loader:'normal', nri:false, evt:'open', milestone:false, queue:false,
+  /* one section each, see states.js */
+  sipLow:true, promo:false, park:true, launch:false, rounds:'open', ipo:'open', pfr:2, glo:'open', pick:'alphagrep', bsk:'none', bnk:'fast', risk:'auto',
+  mem:'active', city:'Mumbai', tbl:'open', code:'valid', passes:2, cur:'INR', season:false, taxs:12750, goals:1, nom:false, t_stk:true, t_mf:true, t_nps:true, t_bank:true, t_gold:true,
+  pol:'file', term:'test', hlth:'none', spd:'normal', fab:'label', stI:false, gsip:false, bh:true, bsip:false, fdh:false, fdw:'no', fdk:false, nriS:'none', nrc:'UAE' };
 let S = structuredClone(DEF);
 try { Object.assign(S, JSON.parse(localStorage.getItem('billionsV3') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('billionsV3', JSON.stringify(S)); } catch (e) {} };
@@ -76,7 +80,7 @@ let tab = 'Home', stack = [],  booted = false;
 const cur = () => stack[stack.length - 1];
 function build(key) {
   const i = key.indexOf(':'), name = i < 0 ? key : key.slice(0, i), arg = i < 0 ? '' : key.slice(i + 1);
-  const r = P[name](arg), el = document.createElement('div'); el.className = 'pg' + (r.dark ? ' dark' : '') + (r.tab ? ' tab' : '') + (r.cls ? ' ' + r.cls : '') + thc(key); el.dataset.key = key;
+  const r = tweak(key, P[name](arg)), el = document.createElement('div'); el.className = 'pg' + (r.dark ? ' dark' : '') + (r.tab ? ' tab' : '') + (r.cls ? ' ' + r.cls : '') + thc(key); el.dataset.key = key;
   el.innerHTML = (r.title != null ? `<div class="hd ${r.float ? 'fl' + (r.sbw ? ' lt' : '') : ''}"><button data-a="back" aria-label="Back">${ic(r.close ? 'x' : 'arrow-left', 's24')}</button><div class="t">${r.title}</div>${r.right || '<span></span>'}</div>` : '') + `<div class="sc">${r.html}</div>` + (r.foot ? `<div class="ft">${r.foot}</div>` : '') + (r.dock ? `<div class="dock">${r.dock}</div>` : '') + (r.over || '');
   el._r = r; return el;
 }
@@ -131,7 +135,7 @@ function chromeUi() {
   if (tabSig !== names.join()) { tabSig = names.join(); t.innerHTML = `<i class="gl" style="width:${100 / names.length}%"></i>` + names.map(n => `<button data-a="tab|${n}"><span class="ico">${ic(TABI[n], 'fl')}<svg class="is" viewBox="0 0 32 32" aria-hidden="true">${ISO[n].map((g, k) => `<g style="--k:${k}">${g}</g>`).join('')}</svg></span>${n}</button>`).join(''); }
   if (r.tab) { t.className = c.className.match(/t-\w+/)?.[0] || ''; t.firstElementChild.style.transform = `translateX(${names.indexOf(tab) * 100}%)`; [...t.querySelectorAll('button')].forEach((b, k) => b.setAttribute('aria-current', names[k] === tab)); }
   $('#edge').hidden = stack.length < 2 || !!r.noswipe;
-  let f = $('#fab'); f && f.remove(); if (S.stw && r.tab && (tab === 'Home' || tab === 'Portfolio')) $('#screen').insertAdjacentHTML('beforeend', `<button id="fab" data-go="Steward">${ic('star-four-f')}Ask Steward</button>`);
+  let f = $('#fab'); f && f.remove(); if (S.stw && S.fab !== 'off' && r.tab && (tab === 'Home' || tab === 'Portfolio')) $('#screen').insertAdjacentHTML('beforeend', `<button id="fab" class="${S.fab}" aria-label="Ask Steward" data-go="Steward">${ic('star-four-f')}${S.fab === 'icon' ? '' : 'Ask Steward'}</button>`);
   if (window.syncPanel) syncPanel();
 }
 A.tab = n => home(n === 'Invest' ? (U.inv || 'Private') : n);
