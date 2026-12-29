@@ -306,3 +306,5 @@ img.lg{object-fit:cover;background:#fff}
 .gai{padding-top:96px}.gai>.gaw{position:absolute;inset:0 -90px auto;height:380px;-webkit-mask:linear-gradient(#0000,#000 18%,#000 55%,#0000);mask:linear-gradient(#0000,#000 18%,#000 55%,#0000)}
 .ubk{display:block;width:100%;text-align:left;padding:18px 16px}.ubk>b{display:block;font:300 22px/28px var(--serif);margin-top:14px}.ubk>.sub{display:block;margin-top:2px}.ubl{display:flex}.ubl>*{border:2px solid var(--card,#fff);margin-right:-8px;border-radius:8px}.ubf{margin-top:16px;padding-top:14px;border-top:1px dashed var(--dash)}.ubf>span{flex:1}.ubf b{font-weight:500;font-size:16px;display:block}.ubf .cap{display:block}
 .pg>.sc>.ihero .ihi{height:400px}.fxp{padding-top:calc(var(--sb) + 66px)}
+.sc>.tick{position:sticky;z-index:7}
+.tick.lt .dn:not(.tri){color:#b3261e}
