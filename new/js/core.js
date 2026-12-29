@@ -97,7 +97,7 @@ function go(key) {
   const el = build(key), up = el._r.up; stack.push(el); if (prev) prev.classList.add(up ? 'sunk' : 'under'); show(el, up ? 'in-u' : 'in-r'); setTimeout(() => { if (prev && cur() !== prev) prev.classList.add('off'); }, 500);
 }
 function back(n = 1) {
-  closeSheet(); if (stack.length < 2) return; const el = stack.pop(); while (--n > 0 && stack.length > 1) stack.pop().remove();
+  closeSheet(); if (stack.length < 2) { const c = cur(); if (c && !c._r.tab && !c.dataset.key.startsWith('Onb')) home(rootKey(rootFor(c.dataset.key))); return; } const el = stack.pop(); while (--n > 0 && stack.length > 1) stack.pop().remove();
   const p = cur(); p.classList.remove('off'); if (p._dirty) refresh(); const q = cur(); void q.offsetWidth; q.classList.remove('under', 'sunk'); el.style.transform = ''; el.classList.add(el._r.up ? 'out-u' : 'out-r'); setTimeout(() => el.remove(), 420); sb(q); chromeUi();
 }
 const ORD = ['Home', 'Private', 'Managed', 'Global', 'Funds', 'Metals', 'Fixed', 'Property', 'Allocate', 'Club', 'Portfolio'];
@@ -141,7 +141,10 @@ A.st = v => { const i = v.indexOf('='); let x = v.slice(i + 1); S[v.slice(0, i)]
 A.toast = m => toast(m);
 A.close = () => closeSheet();
 A.tog = (k, el) => { U[k] = !on(k, el.dataset.d === '1'); el.setAttribute('aria-pressed', U[k]); };
-A.finish = k => { stack.slice(0, -1).forEach(e => e.remove()); stack = stack.slice(-1); home(k || 'Portfolio'); };
+/* a flow can end on an inner page: put the right tab beneath it, so Back always leads somewhere */
+const rootFor = k => ({ private:'Private', global:'Global', club:'Club', gold:'Metals', silver:'Metals', terra:'Property', esop:'Portfolio', dusk:'Allocate' })[themeOf(k)] || tab || 'Home';
+const rootKey = r => r === 'Invest' ? U.inv || 'Private' : ORD.includes(r) ? r : 'Home';
+A.finish = k => { k = k || 'Portfolio'; stack.slice(0, -1).forEach(e => e.remove()); stack = stack.slice(-1); if (ORD.includes(k.split(':')[0])) return home(k); home(rootKey(rootFor(k))); go(k); };
 const on = (k, d) => k in U ? U[k] : d;
 const tog = (k, d) => `<button class="tog" data-a="tog|${k}" data-d="${d ? 1 : 0}" aria-pressed="${!!on(k, d)}" aria-label="Toggle"></button>`;
 document.addEventListener('click', e => { const t = e.target.closest('[data-a],[data-go]'); if (!t || t.disabled) return; if (t.dataset.go) return go(t.dataset.go); const s = t.dataset.a, i = s.indexOf('|'), f = i < 0 ? s : s.slice(0, i); A[f] && A[f](i < 0 ? '' : s.slice(i + 1), t); });
