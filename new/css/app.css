@@ -303,3 +303,4 @@ img.lg{object-fit:cover;background:#fff}
 .sub-r .sc>:not(.inav){animation:sbr .32s var(--ease)}.sub-l .sc>:not(.inav){animation:sbl .32s var(--ease)}@keyframes sbr{from{opacity:0;transform:translateX(28px)}}@keyframes sbl{from{opacity:0;transform:translateX(-28px)}}
 @media(prefers-reduced-motion:reduce){.sub-r .sc>*,.sub-l .sc>*{animation:none!important}}
 .t-private .fresh{background:#ffffff12;color:#fff}.t-private .fresh em{background:var(--b3);color:#1a0c02;box-shadow:none}
+.gai{padding-top:96px}.gai>.gaw{position:absolute;inset:0 -90px auto;height:380px;-webkit-mask:linear-gradient(#0000,#000 18%,#000 55%,#0000);mask:linear-gradient(#0000,#000 18%,#000 55%,#0000)}
