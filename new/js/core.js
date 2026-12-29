@@ -104,11 +104,11 @@ function back(n = 1) {
   closeSheet(); if (stack.length < 2) { const c = cur(); if (c && !c._r.tab && !c.dataset.key.startsWith('Onb')) home(rootKey(rootFor(c.dataset.key))); return; } const el = stack.pop(); while (--n > 0 && stack.length > 1) stack.pop().remove();
   const p = cur(); p.classList.remove('off'); if (p._dirty) refresh(); const q = cur(); void q.offsetWidth; q.classList.remove('under', 'sunk'); el.style.transform = ''; el.classList.add(el._r.up ? 'out-u' : 'out-r'); setTimeout(() => el.remove(), 420); sb(q); chromeUi();
 }
-const ORD = ['Home', 'Private', 'Managed', 'Global', 'Funds', 'Metals', 'Fixed', 'Property', 'Allocate', 'Club', 'Portfolio'];
+const ORD = ['Home', 'Private', 'Managed', 'Global', 'Funds', 'Allocate', 'Club', 'Portfolio'];
 function home(key) {
   closeSheet(); const olds = stack, o = olds.pop(), d = o ? ORD.indexOf(key.split(':')[0]) - ORD.indexOf(o.dataset.key.split(':')[0]) : 0; olds.forEach(e => e.remove()); tab = tabOf(key); const el = build(key); stack = [el];
   $('#tabs').classList.remove('hide'); show(el, d > 0 ? 'in-tr' : d < 0 ? 'in-tl' : 'in-f'); if (o) { slideInd(o, el); o.classList.add(d > 0 ? 'out-tl' : d < 0 ? 'out-tr' : 'out-f'); setTimeout(() => o.remove(), 300); } if (S.net !== 'normal' && booted) skeleton(el); }
-const tabOf = k => /^(Private|Managed|Global|Funds|Metals|Fixed|Property)/.test(k) ? 'Invest' : k.split(':')[0];
+const tabOf = k => /^(Private|Managed|Global|Funds)/.test(k) ? 'Invest' : k.split(':')[0];
 /* the line under a tab strip slides from the old tab to the new one */
 function slideInd(o, el) { const a = o.querySelectorAll('.tb'), b = el.querySelectorAll('.tb'); b.forEach((t, i) => { const x = a[i] && a[i].querySelector('[aria-pressed=true]'), y = t.querySelector('[aria-pressed=true]'); if (!x || !y || a[i].children.length !== t.children.length || x.offsetLeft === y.offsetLeft) return; y.style.cssText += `;--fx:${x.offsetLeft - y.offsetLeft}px;--fw:${x.offsetWidth / y.offsetWidth}`; y.classList.add('mv'); }); }
 const plain = h => h.replace(/id="c\d+"/g, '');
@@ -142,7 +142,7 @@ A.toast = m => toast(m);
 A.close = () => closeSheet();
 A.tog = (k, el) => { U[k] = !on(k, el.dataset.d === '1'); el.setAttribute('aria-pressed', U[k]); };
 /* a flow can end on an inner page: put the right tab beneath it, so Back always leads somewhere */
-const rootFor = k => ({ private:'Private', global:'Global', club:'Club', gold:'Metals', silver:'Metals', terra:'Property', esop:'Portfolio', dusk:'Allocate' })[themeOf(k)] || tab || 'Home';
+const rootFor = k => ({ private:'Private', global:'Global', club:'Club', gold:'Home', silver:'Home', terra:'Home', esop:'Portfolio', dusk:'Allocate' })[themeOf(k)] || tab || 'Home';
 const rootKey = r => r === 'Invest' ? U.inv || 'Private' : ORD.includes(r) ? r : 'Home';
 A.finish = k => { k = k || 'Portfolio'; stack.slice(0, -1).forEach(e => e.remove()); stack = stack.slice(-1); if (ORD.includes(k.split(':')[0])) return home(k); home(rootKey(rootFor(k))); go(k); };
 const on = (k, d) => k in U ? U[k] : d;
