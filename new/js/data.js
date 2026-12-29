@@ -12,7 +12,7 @@ const today = () => assets().reduce((t,a) => t + a.v * a.p / 100, 0) * (S.mood =
 const todayP = () => total() ? today() / total() * 100 : 0;
 
 const F = (id,name,kind,cat,o) => ({ id,name,kind,cat,ini:name.replace(/[^A-Za-z0-9 ]/g, '').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase(),...o });
-const HUE = ['#0157b3','#00122d','#1596e1','#014a98','#3a6ea5','#0b2a52'];
+const HUE = ['var(--b1)','var(--n1)','var(--b2)','var(--b1d)','#3a6ea5','#0b2a52'];
 const ITEMS = [
   // PMS
   F('alphagrep','Multi-Factor Quant','pms','Small & midcap',{by:'AlphaGrep',r:24.5,r1:11.2,r5:22.1,bm:16.2,min:50*L,aum:'₹859 Cr',risk:'High',d:'Buys small caps before institutions do, guided by 500+ quantitative signals.',why:['Beat the market in 7 of its 9 calendar years','Same team and signals since launch','Moves to cash when valuations run hot'],off:1}),
@@ -35,10 +35,10 @@ const ITEMS = [
   F('avendus','Absolute Return Fund','cat3','Long-short',{by:'Avendus',r:11.8,r1:10.2,bm:7.1,min:CR,risk:'Moderate',aum:'₹2,400 Cr',d:'Aims for steady returns whichever way markets go.'}),
   F('altacura','AI Absolute Return Fund','cat3','Quant',{by:'Alta Cura',r:13.6,r1:12.4,bm:7.1,min:CR,risk:'Moderate',aum:'₹1,100 Cr',d:'Machine-run positions, balanced long and short.'}),
   // Indian stocks and ETFs
-  F('lt','Larsen & Toubro','stk','Capital goods',{by:'NSE',r:24.1,r1:19,bm:14.3,price:3540,p:.82,call:'Buy',tgt:4250,exit:3050,risk:'Moderate',d:'India’s largest builder, with almost 3 years of orders in hand.'}),
-  F('hdfcbank','HDFC Bank','stk','Banks',{by:'NSE',r:12.4,r1:16.2,bm:14.3,price:1952.4,p:2.1,call:'Buy',tgt:2300,exit:1720,risk:'Moderate',held:23.4*L,inv:16.1*L,d:'India’s largest private bank.'}),
+  F('lt','Larsen & Toubro','stk','Capital goods',{by:'NSE',r:24.1,r1:19,bm:14.3,price:3540,p:.82,risk:'Moderate',d:'India’s largest builder, with almost 3 years of orders in hand.'}),
+  F('hdfcbank','HDFC Bank','stk','Banks',{by:'NSE',r:12.4,r1:16.2,bm:14.3,price:1952.4,p:2.1,risk:'Moderate',held:23.4*L,inv:16.1*L,d:'India’s largest private bank.'}),
   F('infy','Infosys','stk','IT',{by:'NSE',r:6.2,r1:3.4,bm:14.3,price:1672,p:1.4,risk:'Moderate',held:16.7*L,inv:13.2*L,d:'Global IT services, paid mostly in dollars.'}),
-  F('coal','Coal India','stk','Power',{by:'NSE',r:22.7,r1:4.1,bm:14.3,price:381,p:.3,call:'Buy',tgt:470,exit:330,risk:'High',d:'Trades well below our estimate of its worth.'}),
+  F('coal','Coal India','stk','Power',{by:'NSE',r:22.7,r1:4.1,bm:14.3,price:381,p:.3,risk:'High',d:'India’s largest coal miner, and a steady dividend payer.'}),
   F('titan','Titan','stk','Consumer',{by:'NSE',r:10.8,r1:12,bm:14.3,price:3812,p:1.1,risk:'Moderate',held:11.2*L,inv:8.4*L,d:'Jewellery and watches, from Tanishq to Fastrack.'}),
   F('goldbees','Nippon India ETF Gold BeES','gold','Gold ETF',{by:'Nippon',r:18.2,r1:14.8,bm:15,price:101.2,p:.3,min:102,risk:'Moderate',aum:'₹22,400 Cr',d:'Pure gold, bought like a share.'}),
   F('hdfcgold','HDFC Gold ETF','gold','Gold ETF',{by:'HDFC',r:18.4,r1:14.9,bm:15,price:104.1,p:.3,min:105,risk:'Moderate',aum:'₹9,800 Cr',d:'99.5% pure gold held in a vault.'}),
@@ -46,18 +46,26 @@ const ITEMS = [
   F('embassy','Embassy Office Parks REIT','reit','Office REIT',{by:'NSE',r:9.8,r1:12.2,bm:7.1,price:412.3,p:.2,min:413,risk:'Moderate',yld:'5.9%',d:'Own a slice of 14 office parks and collect rent.'}),
   F('nexus','Nexus Select Trust','reit','Mall REIT',{by:'NSE',r:13.1,r1:15.4,bm:7.1,price:158.4,p:.4,min:159,risk:'Moderate',yld:'5.6%',d:'19 malls across 15 cities.'}),
   // US
-  F('nvda','NVIDIA','us','Semiconductors',{by:'NASDAQ',tk:'NVDA',r:62,r1:38,bm:17,price:186.42,p:1.82,risk:'High',held:9.8*L,inv:4.2*L,d:'Designs the chips that train most AI models.'}),
-  F('aapl','Apple','us','Phones and computers',{by:'NASDAQ',tk:'AAPL',r:21,r1:14,bm:17,price:262.8,p:.84,risk:'Moderate',held:8.1*L,inv:6*L,d:'iPhones, Macs and a fast-growing services business.'}),
+  F('nvda','NVIDIA','us','Semiconductors',{by:'NASDAQ',tk:'NVDA',r:62,r1:38,bm:17,price:125.53,p:14.01,risk:'High',held:9.8*L,inv:4.2*L,d:'Designs the chips that train most AI models.'}),
+  F('aapl','Apple','us','Phones and computers',{by:'NASDAQ',tk:'AAPL',r:21,r1:14,bm:17,price:342.56,p:1.9,risk:'Moderate',held:8.1*L,inv:6*L,d:'iPhones, Macs and a fast-growing services business.'}),
   F('googl','Alphabet','us','Search and video',{by:'NASDAQ',tk:'GOOGL',r:28,r1:31,bm:17,price:251.3,p:.88,risk:'Moderate',d:'Search, YouTube, Android and cloud.'}),
   F('amzn','Amazon','us','Shopping and cloud',{by:'NASDAQ',tk:'AMZN',r:24,r1:12,bm:17,price:226.5,p:.62,risk:'Moderate',d:'The parcel at your door and the servers behind it.'}),
   F('wmt','Walmart','us','Retail',{by:'NYSE',tk:'WMT',r:19,r1:16,bm:17,price:235.67,p:.84,risk:'Low',d:'The world’s largest retailer, and the owner of Flipkart.'}),
   F('sbux','Starbucks','us','Coffee',{by:'NASDAQ',tk:'SBUX',r:2,r1:-6,bm:17,price:84.5,p:.31,risk:'Moderate',d:'About 40,000 cafés around the world.'}),
   F('ko','Coca-Cola','us','Soft drinks',{by:'NYSE',tk:'KO',r:7,r1:9,bm:17,price:69.8,p:.18,risk:'Low',d:'Sold in more than 200 countries.'}),
-  F('tsla','Tesla','us','Electric cars',{by:'NASDAQ',tk:'TSLA',r:18,r1:22,bm:17,price:438.6,p:-2.12,risk:'High',d:'Electric cars, batteries and robotaxis.'}),
+  F('tsla','Tesla','us','Electric cars',{by:'NASDAQ',tk:'TSLA',r:18,r1:22,bm:17,price:345.82,p:7.64,risk:'High',d:'Electric cars, batteries and robotaxis.'}),
   F('amd','AMD','us','Semiconductors',{by:'NASDAQ',tk:'AMD',r:30,r1:21,bm:17,price:214.6,p:.94,risk:'High',d:'NVIDIA’s closest rival in AI chips.'}),
-  F('voo','Vanguard S&P 500 ETF','usetf','US market',{by:'NYSE Arca',tk:'VOO',r:19.4,r1:17,bm:16,price:612.7,p:.7,risk:'Moderate',d:'America’s 500 biggest companies in one trade.'}),
+  F('msft','Microsoft','us','Software and cloud',{by:'NASDAQ',tk:'MSFT',r:22,r1:16,bm:17,price:512.4,p:.71,risk:'Moderate',d:'Windows, Office and the Azure cloud.'}),
+  F('tsm','TSMC','us','Chip factories',{by:'NYSE',tk:'TSM',r:36,r1:31,bm:17,price:246.1,p:1.12,risk:'High',d:'Makes most of the world’s advanced chips.'}),
+  F('asml','ASML','us','Chip machines',{by:'NASDAQ',tk:'ASML',r:14,r1:18,bm:17,price:942.8,p:.45,risk:'High',d:'The only maker of the machines that print the smallest chips.'}),
+  F('ant','Anthropic','us','AI research',{by:'Sample listing',tk:'ANT',r:.01,r1:8.5,bm:17,price:88.91,p:8.5,risk:'High',d:'Builds the Claude AI models. Shown as a sample listing in this prototype.'}),
+  F('vgt','Vanguard Information Technology ETF','usetf','Technology',{by:'NYSE Arca',tk:'VGT',r:27.1,r1:28.05,bm:16,price:742.1,p:1.2,risk:'High',d:'About 300 US technology companies in one trade.'}),
+  F('arkk','ARK Innovation','usetf','Innovation',{by:'NYSE Arca',tk:'ARKK',r:31.4,r1:56.12,bm:16,price:84.2,p:2.1,risk:'Very high',d:'A concentrated bet on companies that lose money today.'}),
+  F('xlk','State Street Technology Select Sector SPDR','usetf','Technology',{by:'NYSE Arca',tk:'XLK',r:26.4,r1:30.65,bm:16,price:281.6,p:1.1,risk:'High',d:'The technology slice of the S&P 500.'}),
+  F('aiq','Global X AI & Technology','usetf','AI',{by:'NASDAQ',tk:'AIQ',r:25.8,r1:32.38,bm:16,price:51.3,p:1.4,risk:'High',d:'Companies that build AI or run on it.'}),
+  F('voo','Vanguard S&P 500 ETF','usetf','US market',{by:'NYSE Arca',tk:'VOO',r:19.4,r1:17,bm:16,price:635.54,p:3.41,risk:'Moderate',d:'America’s 500 biggest companies in one trade.'}),
   F('vt','Vanguard Total World ETF','usetf','World',{by:'NYSE Arca',tk:'VT',r:16.2,r1:16,bm:16,price:141.2,p:.5,risk:'Moderate',d:'The whole world in one fund.'}),
-  F('qqq','Invesco QQQ','usetf','Tech',{by:'NASDAQ',tk:'QQQ',r:25.1,r1:22,bm:16,price:618.4,p:1.1,risk:'High',d:'Big tech, in one trade.'}),
+  F('qqq','Invesco QQQ','usetf','Tech',{by:'NASDAQ',tk:'QQQ',r:25.1,r1:28.05,bm:16,price:618.4,p:1.1,risk:'High',d:'Big tech, in one trade.'}),
   F('gift500','US Leaders Fund (GIFT)','gfund','US market',{by:'GIFT City',r:17.8,r1:16.4,bm:17,price:14.2,p:.6,min:5000,usd:1,risk:'Moderate',d:'A dollar fund from GIFT City. Hundreds of US companies in one.'}),
   F('giftworld','Global Equity Fund (GIFT)','gfund','World',{by:'GIFT City',r:15.1,r1:14.8,bm:16,price:12.7,p:.4,min:5000,usd:1,risk:'Moderate',d:'Spread across 20+ developed markets.'}),
   // Baskets
@@ -86,7 +94,7 @@ const ITEMS = [
 ];
 ITEMS.forEach((x, i) => x.c = HUE[i % HUE.length]);
 const it = id => ITEMS.find(x => x.id === id), of = (...k) => ITEMS.filter(x => k.includes(x.kind));
-const lg = (x, c = '') => `<span class="lg ${c}" style="background:${x.c}">${x.ini}</span>`;
+const lg = (x, c = '') => LOGO[x.id] ? `<img class="lg ${c}" src="img/l-${LOGO[x.id]}.png" alt="">` : `<span class="lg ${c}" style="background:${BRC[x.id] || x.c}">${x.ini}</span>`;
 const pr = x => x.price == null ? '' : (['us','usetf','gfund'].includes(x.kind) ? usd(x.price) : '₹' + x.price.toLocaleString('en-IN', { minimumFractionDigits:x.price % 1 ? 2 : 0 }));
 const KIND = { pms:'PMS', mf:'Mutual fund', sif:'SIF', cat3:'Cat III AIF', stk:'Indian stock', gold:'Gold ETF', silver:'Silver ETF', reit:'REIT', us:'US stock', usetf:'US ETF', gfund:'GIFT fund', basket:'Stock basket', algo:'Algo basket', deal:'Startup', gdeal:'Global round', pre:'Pre-IPO', pfund:'Private fund', bond:'Bond', fd:'Fixed deposit' };
 
@@ -100,11 +108,11 @@ const TIPS = [
   { t:'What 1% costs', d:`On ₹1 Cr over 20 years, earning 11% instead of 12% leaves you with ${inr(fee)} less.`, v:'two' },
   { t:'Raise your SIP with your salary', d:`Step a ₹10,000 SIP up 10% a year and 20 years at 12% ends near ${inr(stepT)}, not ${inr(sipT)}.`, v:'grow' },
   { t:'The quiet tax', d:'At 6% inflation, ₹1 Cr buys about half as much in 12 years.', v:'fall' },
-  { t:'Born in 1875', d:'The BSE is Asia’s oldest stock exchange. Its brokers first met under a banyan tree in Mumbai.', v:'chess' },
+  { t:'Born in 1875', d:'The BSE is Asia’s oldest stock exchange. Its brokers first met under a banyan tree in Mumbai.', v:'city' },
   { t:'The Sensex began at 100', d:'Its base year is 1978–79. Every point since then is growth on that 100.', v:'grow' },
   { t:'₹ is younger than you think', d:'The rupee sign was adopted in 2010, designed by D. Udaya Kumar.', v:'coin' },
-  { t:'India’s first fund', d:'Unit Trust of India launched US-64 in 1964. It was the only fund house for over 20 years.', v:'chess' },
-  { t:'Think like a chess player', d:'Protect the king first. In money, that’s six months of expenses in cash.', v:'chess' }
+  { t:'India’s first fund', d:'Unit Trust of India launched US-64 in 1964. It was the only fund house for over 20 years.', v:'city' },
+  { t:'Six months first', d:'Keep six months of expenses in cash. It’s what lets the rest of your money stay invested.', v:'coin' }
 ];
 const QUIZ = [
   { q:'Can ₹1 L at 12% become ₹10 L in 20 years?', a:['Not quite','Yes, just about'], c:1, w:`It becomes ${inr(fv(L, 12, 20))}. Growth does most of its work in the last few years.` },
@@ -121,5 +129,5 @@ const MILES = [ // the financial journey, oldest first
   { y:'Mar 2026', t:'Backed a startup', d:'₹5 L in Nimbus Grid, now marked up 44%.', v:2.6*CR, ic:'rocket-launch' },
   { y:'Oct 2026', t:'Crossed ₹5 Cr', d:'Your last ₹1 Cr came five times faster than your first.', v:5*CR, ic:'trophy' }
 ];
-const LEVELS = [ ['Starter','pawn','₹0 to ₹10 L',0], ['Operator','knight','₹10 L to ₹1 Cr',10*L], ['Strategist','bishop','₹1 Cr to ₹5 Cr',CR], ['Insider','rook','₹5 Cr to ₹25 Cr',5*CR], ['Architect','queen','₹25 Cr and above',25*CR] ];
+const LEVELS = [ ['Starter',1,'₹0 to ₹10 L',0], ['Operator',2,'₹10 L to ₹1 Cr',10*L], ['Strategist',3,'₹1 Cr to ₹5 Cr',CR], ['Insider',4,'₹5 Cr to ₹25 Cr',5*CR], ['Architect',5,'₹25 Cr and above',25*CR] ];
 const level = () => { const t = total(); let i = 0; LEVELS.forEach((l, k) => { if (t >= l[3]) i = k; }); return i; };
