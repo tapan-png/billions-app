@@ -68,6 +68,11 @@ const ITEMS = [
   F('qqq','Invesco QQQ','usetf','Tech',{by:'NASDAQ',tk:'QQQ',r:25.1,r1:28.05,bm:16,price:618.4,p:1.1,risk:'High',d:'Big tech, in one trade.'}),
   F('gift500','US Leaders Fund (GIFT)','gfund','US market',{by:'GIFT City',r:17.8,r1:16.4,bm:17,price:14.2,p:.6,min:5000,usd:1,risk:'Moderate',d:'A dollar fund from GIFT City. Hundreds of US companies in one.'}),
   F('giftworld','Global Equity Fund (GIFT)','gfund','World',{by:'GIFT City',r:15.1,r1:14.8,bm:16,price:12.7,p:.4,min:5000,usd:1,risk:'Moderate',d:'Spread across 20+ developed markets.'}),
+  // US baskets: equal parts of US shares already in this list
+  F('ubrands','Everyday Brands','usbsk','Consumer',{by:'Billions',r:12.6,r1:10.2,bm:16,min:100,usd:1,n:5,risk:'Moderate',d:'Shops, drinks and phones people buy in good years and bad.',in:['wmt','ko','sbux','amzn','aapl']}),
+  F('uchips','Chip Makers','usbsk','Technology',{by:'Billions',r:31.2,r1:27.4,bm:16,min:100,usd:1,n:4,risk:'Very high',d:'The companies that design chips, and the ones that print them.',in:['nvda','amd','tsm','asml']}),
+  F('uaistack','The AI Stack','usbsk','AI',{by:'Billions',r:27.8,r1:22.6,bm:16,min:150,usd:1,n:6,risk:'High',d:'From the chip to the app, one company or two at every step.',in:['nvda','tsm','asml','msft','amzn','googl']}),
+  F('ubig','American Giants','usbsk','Large companies',{by:'Billions',r:21.4,r1:18.1,bm:16,min:150,usd:1,n:6,risk:'High',d:'Six of the largest names listed in the US, in equal parts.',in:['aapl','msft','nvda','amzn','googl','wmt']}),
   // Baskets
   F('leaders','India Leaders 15','basket','Core',{by:'Billions',r:15.8,r1:9.4,bm:14.3,min:18400,n:15,fee:'Free',risk:'Low',d:'Fifteen of India’s largest, most consistent companies, equal-weighted.'}),
   F('defence','Defence & Aerospace','basket','Thematic',{by:'Billions',r:48.2,r1:21.6,bm:14.3,min:42600,n:10,fee:'₹499/qtr',risk:'High',d:'Companies building India’s planes, ships and radars.'}),
@@ -96,7 +101,7 @@ ITEMS.forEach((x, i) => x.c = HUE[i % HUE.length]);
 const it = id => ITEMS.find(x => x.id === id), of = (...k) => ITEMS.filter(x => k.includes(x.kind));
 const lg = (x, c = '') => LOGO[x.id] ? `<img class="lg ${c}" src="img/l-${LOGO[x.id]}.png" alt="">` : `<span class="lg ${c}" style="background:${BRC[x.id] || x.c}">${x.ini}</span>`;
 const pr = x => x.price == null ? '' : (['us','usetf','gfund'].includes(x.kind) ? usd(x.price) : '₹' + x.price.toLocaleString('en-IN', { minimumFractionDigits:x.price % 1 ? 2 : 0 }));
-const KIND = { pms:'PMS', mf:'Mutual fund', sif:'SIF', cat3:'Cat III AIF', stk:'Indian stock', gold:'Gold ETF', silver:'Silver ETF', reit:'REIT', us:'US stock', usetf:'US ETF', gfund:'GIFT fund', basket:'Stock basket', algo:'Algo basket', deal:'Startup', gdeal:'Global round', pre:'Pre-IPO', pfund:'Private fund', bond:'Bond', fd:'Fixed deposit' };
+const KIND = { pms:'PMS', mf:'Mutual fund', sif:'SIF', cat3:'Cat III AIF', stk:'Indian stock', gold:'Gold ETF', silver:'Silver ETF', reit:'REIT', us:'US stock', usetf:'US ETF', gfund:'GIFT fund', usbsk:'US basket', basket:'Stock basket', algo:'Algo basket', deal:'Startup', gdeal:'Global round', pre:'Pre-IPO', pfund:'Private fund', bond:'Bond', fd:'Fixed deposit' };
 
 /* ---------- things worth knowing: used in loaders, skeletons and pull to refresh ---------- */
 const sipT = sipFv(10000, 12, 20), s25 = sipFv(10000, 12, 35), s35 = sipFv(10000, 12, 25), stepT = sipFv(10000, 12, 20, 10), fee = fv(CR, 12, 20) - fv(CR, 11, 20);
