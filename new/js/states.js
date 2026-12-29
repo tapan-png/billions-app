@@ -28,6 +28,7 @@ TW.Home = t => {
   if (!isNew()) {
     if (!S.sipLow) rowBy(t, 'may bounce')?.remove();
     const need = secBy(t, 'Needs you');
+    if (S.esop === 'open') add(need.querySelector('.h').nextElementSibling, 'afterbegin', nav('hand-coins', 'Your Paysa sale window is open', 'Decide by 15 January', 'Esop'));
     if (S.alloc === 'due') add(need.querySelector('.h').nextElementSibling, 'afterbegin', nav('intersect-three', 'Your mutual fund plan has drifted', 'Shares grew 4 points past the plan', 'Rebalance'));
     if (S.alloc === 'saved') add(need.querySelector('.h').nextElementSibling, 'afterbegin', nav('bookmark-simple', 'Your plan is saved, not started', 'Nothing is invested yet', 'Allocate'));
     if (['paid', 'test', 'repriced'].includes(S.term) && phaseOf('insurance') > 3 && S.term !== 'test') add(need.querySelector('.h').nextElementSibling, 'afterbegin', nav('umbrella', S.term === 'paid' ? 'Book your health check' : 'HDFC Life changed your price', S.term === 'paid' ? 'The last step for your life cover' : 'You can say no and get everything back', 'InsTrack'));
