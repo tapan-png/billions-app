@@ -44,7 +44,7 @@ const noSip = t => { [...t.querySelectorAll('.card')].filter(c => /may bounce|is
 const noNom = t => { rowBy(t, 'Add a nominee')?.remove(); [...t.querySelectorAll('.card')].find(c => c.textContent.includes('have no nominee'))?.remove(); };
 TW.Inbox = TW.Todo = t => { if (!S.sipLow) noSip(t); if (S.nom) noNom(t); };
 TW.Orders = t => { if (!S.sipLow) { [...t.querySelectorAll('.fresh')].find(x => x.textContent.includes('short'))?.remove(); swap(t, 'Low balance', 'Next'); } };
-TW.Cash = t => { if (S.park) return; const r = rowBy(t, 'Billions Park'); r.querySelector('.cap').textContent = 'Not started'; r.querySelector('.num').textContent = '₹0'; swap(t, '38.9 L', '34.07 L'); };
+TW.Cash = t => { if (!S.park) { const r = rowBy(t, 'Billions Park'); r.querySelector('.cap').textContent = 'Not started'; r.querySelector('.num').textContent = '₹0'; } if (S.user === 'billions' || !tracked('bank')) { rowBy(t, 'HDFC and ICICI')?.remove(); [...t.querySelectorAll('.card')].find(c => c.textContent.includes('snoozing'))?.remove(); } swap(t, '38.9 L', inr(cashT() * L).slice(1)); };
 
 /* ---- Private ---- */
 TW.Private = t => {
