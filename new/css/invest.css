@@ -1880,20 +1880,22 @@ div.r5:where(.s-inv,.s-inv *){cursor:default}
 .iv7:where(.s-inv,.s-inv *) .el7 .btn{background:#000;color:#fff}
 .el7:where(.s-inv,.s-inv *) .clg{background:#fff}
 .rlh:where(.s-inv,.s-inv *) .ey{margin:0 0 4px!important;font:500 14px/20px var(--sans)!important;color:#c1ff1c!important}
-.ctt7:where(.s-inv,.s-inv *){padding-bottom:24px}
+.ctt7:where(.s-inv,.s-inv *){display:flex;align-items:center;min-height:232px;padding:0 0 64px 20px;text-align:left;overflow:hidden;background:radial-gradient(60% 80% at 84% 42%,#1a63c9,transparent 76%),linear-gradient(var(--ht),var(--hb))}
+.ctt7:where(.s-inv,.s-inv *)>div{flex:1;min-width:0;position:relative;z-index:1}
+.ctt7:where(.s-inv,.s-inv *) h2{padding:0}
+.ctt7:where(.s-inv,.s-inv *) p{margin-top:12px;font:400 14px/20px var(--sans);color:#ffffffd0;text-wrap:pretty}
+.ctym:where(.s-inv,.s-inv *){flex:none;width:196px;margin:0 -12px 0 -4px;pointer-events:none}
 .ctym:where(.s-inv,.s-inv *) .gw{transform:scale(1)}
-.ctym:where(.s-inv,.s-inv *) .tg{pointer-events:none}
-.gsl7:where(.s-inv,.s-inv *){display:block;margin:4px 20px 0}
-.gsl7:where(.s-inv,.s-inv *) input{width:100%}
-.gsl7:where(.s-inv,.s-inv *) span{display:flex;justify-content:space-between;margin-top:4px;font:400 12px/16px var(--sans);color:#ffffffc4}
-.gsl7:where(.s-inv,.s-inv *) b{font-weight:500}
-.gr7l:where(.s-inv,.s-inv *){padding:8px 20px 0}
-.gr7l:where(.s-inv,.s-inv *) button{position:relative;display:grid;grid-template-columns:76px 1fr;align-items:center;gap:8px;width:100%;padding:16px 0;text-align:left;border-bottom:1px solid #e6e8ec}
-.gr7l:where(.s-inv,.s-inv *) i{position:absolute;left:0;bottom:-1px;height:3px;width:var(--m);background:#1a63c9}
+.gr7l:where(.s-inv,.s-inv *){position:relative;margin:-56px 20px 0;padding:4px 20px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px #e6e8ec,0 16px 32px -12px #03173740}
+.gr7l:where(.s-inv,.s-inv *) button{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:8px;width:100%;padding:16px 0;text-align:left;border-bottom:1px solid #e6e8ec}
+.gr7l:where(.s-inv,.s-inv *) button:last-child{border:0}
 .gr7l:where(.s-inv,.s-inv *) button>b{font:300 32px/40px var(--serif);letter-spacing:-.01em;color:#0b3f86}
 .gr7l:where(.s-inv,.s-inv *) strong{display:block;font:500 16px/24px var(--sans)}
-.gr7l:where(.s-inv,.s-inv *) small{display:block;font:400 14px/20px var(--sans);color:#55585e}
-.gr7l:where(.s-inv,.s-inv *) em{display:flex;align-items:center;gap:4px;margin-top:4px;font:500 14px/20px var(--sans);color:var(--b1)}
+.gr7l:where(.s-inv,.s-inv *) small{display:block;font:400 12px/16px var(--sans);color:#55585e}
+.gr7l:where(.s-inv,.s-inv *) em{display:flex;justify-content:space-between;gap:8px;white-space:nowrap;margin-top:8px;font:500 14px/20px var(--sans);color:var(--b1)}
+.gr7l:where(.s-inv,.s-inv *) em i{font-weight:400;font-style:normal;color:#17181a}
+.gr7l:where(.s-inv,.s-inv *) em u{text-decoration:none;font-size:12px;color:#55585e}
+.gr7l:where(.s-inv,.s-inv *) .grm7{display:block;text-align:center;font:500 14px/20px var(--sans)}
 .mkz7:where(.s-inv,.s-inv *){position:relative}
 .mkz7:where(.s-inv,.s-inv *)::before{content:"";position:absolute;left:4px;top:4px;width:37px;height:28px;border-radius:14px;background:#fff}
 .map:where(.s-inv,.s-inv *) .mkz7::before{transform:translateX(37px);background:#08201c}
