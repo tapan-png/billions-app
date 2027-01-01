@@ -1,0 +1,11 @@
+/* Mutual funds, for someone whose funds aren't here. Two cases, and the page tells them apart:
+   off: they haven't brought any in, so the page opens on finding them. none: they say they own none, so it opens on a first fund.
+   When the search ends, the same page turns into the normal one, with the funds to switch on top */
+const mft7 = () => S.mft || (isNew() ? 'off' : 'on');
+const MT7 = { off:['How are your funds doing?', 'Bring them in. See what to keep, and what to switch.', 'mf'], none:['Your first mutual fund', 'One fund, many companies. Start from ₹500.', 'mf'] };
+/* a new person who has just brought in funds owns those and nothing else */
+const only7mf = () => { S.user = 'full'; ASSETS.forEach(a => { if (a.id !== 'mf') a.v = 0; }); ITEMS.forEach(x => { if (x.kind !== 'mf') { delete x.held; delete x.inv; } }); CASH = null; };
+const EX7 = [['ppfas', 'Keep', 'gr', 'Ahead of its benchmark'], ['mirae', 'Switch', 'rd', 'Better-ranked fund available'], ['quantelss', 'Wait', 'am', 'Locked in until August 2027']];
+const mfi7 = () => mft7() !== 'off' ? '' : `<div class="mfi7"><span class="row"><b>What you’ll get</b><small>An example</small></span>${EX7.map(e => { const x = it(e[0]); return `<div>${lg(x)}<span class="w1"><b>${sh7(x)}</b><small>${e[3]}</small></span>${vtag7([e[1], 0, e[2]])}</div>`; }).join('')}<button class="btn" data-go="Flow:mf">Find my funds</button><p>${ic('lock-simple', 's16')}Your PAN and one OTP, for every fund house. We can look, but never move anything.</p><button class="ul" data-a="mfn7">I don’t own any yet</button></div><div class="sec mfh7">${H('Looking for a new fund?', '', '', 'Each shows its rank in its own category')}</div>`;
+A.mfn7 = () => { V.st.mft = 'none'; lev7(V.lv); refresh(false); drawSide(); cur().querySelector('.sc').scrollTop = 0; };
+FL.mf.end = () => { V.st.mft = 'on'; lev7(V.lv); S.aa = 'active'; save(); drawSide(); const c = chk7(), n = c.lag.length; success({ k:'Linked', t:`${pl7(c.a.length, 'fund')}, one view`, d:`${inr(sum7(c.a))} in all. ${n ? c.ok.length : c.a.length === 2 ? 'Both' : 'All ' + c.a.length} are ahead of their benchmarks${n ? `, and ${n} ${n > 1 ? 'aren’t' : 'isn’t'}. We’ve worked out what to do about ${n > 1 ? 'those' : 'it'}` : ''}.`, to:'Fix', cta:'See what we found', alt:['Add another account', 'Link'] }); };

@@ -1,15 +1,17 @@
 /* Core: state, formatting, navigation, charts, sheets, loaders */
-const DEF = { phase:1, club:true, clubPh:1, stw:0, ov:{}, rm:'ready', rmDeal:true, rmPms:true,
-  user:'full', alloc:'none', acc:false, aif:'none', esop:'tracked', fam:'joined', demat:true, tier:'platinum',
+const DEF = { lv:'est', hs:'usual', mft:'on', calls:'on', nfo:'open', res:'IN', phase:3, club:false, clubPh:1, stw:0, ov:{}, rm:'ready', rmDeal:true, rmPms:true,
+  user:'full', alloc:'invested', acc:false, aif:'none', esop:'tracked', fam:'joined', demat:true, tier:'platinum',
   mkt:'open', mood:'up', time:'auto', us:'added', aa:'active', orders:false, hide:false, offer:'showing', call:'none',
   net:'normal', loader:'normal', nri:false, evt:'open', milestone:false, queue:false,
   /* one section each, see states.js */
   sipLow:true, promo:false, park:true, launch:false, rounds:'open', ipo:'open', pfr:2, glo:'open', pick:'alphagrep', bsk:'none', bnk:'fast', risk:'auto',
   mem:'active', city:'Mumbai', tbl:'open', code:'valid', passes:2, cur:'INR', season:false, taxs:12750, goals:1, nom:false, t_stk:true, t_mf:true, t_nps:true, t_bank:true, t_gold:true,
-  pol:'file', term:'test', hlth:'none', spd:'normal', fab:'label', stI:false, gsip:false, bh:true, bsip:false, fdh:false, fdw:'no', fdk:false, nriS:'none', nrc:'UAE' };
+  pol:'file', term:'none', hlth:'none', spd:'normal', fab:'label', stI:false, gsip:false, bh:true, bsip:false, fdh:false, fdw:'no', fdk:false, nriS:'none', nrc:'UAE',
+  /* Portfolio and Invest, see join.js */
+  who:'est', xp:'ask', pmst:'no', only:false, tp:'model', tpg:1, fire:'ok', epf:false, prop:false, gt:false, reb:true, cr:true, late:false, low:false, ml:false, bp:false };
 let S = structuredClone(DEF);
-try { Object.assign(S, JSON.parse(localStorage.getItem('billionsV3') || '{}')); } catch (e) {}
-const save = () => { try { localStorage.setItem('billionsV3', JSON.stringify(S)); } catch (e) {} };
+try { Object.assign(S, JSON.parse(localStorage.getItem('billionsV4') || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem('billionsV4', JSON.stringify(S)); } catch (e) {} };
 const U = {}; // per-screen view state: tabs, filters, form values. Not saved.
 const P = {}, A = {}; // screens and actions
 
@@ -80,7 +82,7 @@ let tab = 'Home', stack = [],  booted = false;
 const cur = () => stack[stack.length - 1];
 function build(key) {
   const i = key.indexOf(':'), name = i < 0 ? key : key.slice(0, i), arg = i < 0 ? '' : key.slice(i + 1);
-  const r = tweak(key, P[name](arg)), el = document.createElement('div'); el.className = 'pg' + (r.dark ? ' dark' : '') + (r.tab ? ' tab' : '') + (r.cls ? ' ' + r.cls : '') + thc(key); el.dataset.key = key;
+  const r = tweak(key, P[name](arg)), el = document.createElement('div'); el.className = 'pg' + (r.dark ? ' dark' : '') + (r.tab ? ' tab' : '') + (r.cls ? ' ' + r.cls : '') + thc(key) + ' ' + secOn(key); el.dataset.key = key;
   el.innerHTML = (r.title != null ? `<div class="hd ${r.float ? 'fl' + (r.sbw ? ' lt' : '') : ''}"><button data-a="back" aria-label="Back">${ic(r.close ? 'x' : 'arrow-left', 's24')}</button><div class="t">${r.title}</div>${r.right || '<span></span>'}</div>` : '') + `<div class="sc">${r.html}</div>` + (r.foot ? `<div class="ft">${r.foot}</div>` : '') + (r.dock ? `<div class="dock">${r.dock}</div>` : '') + (r.over || '');
   el._r = r; return el;
 }
@@ -104,11 +106,11 @@ function back(n = 1) {
   closeSheet(); if (stack.length < 2) { const c = cur(); if (c && !c._r.tab && !c.dataset.key.startsWith('Onb')) home(rootKey(rootFor(c.dataset.key))); return; } const el = stack.pop(); while (--n > 0 && stack.length > 1) stack.pop().remove();
   const p = cur(); p.classList.remove('off'); if (p._dirty) refresh(); const q = cur(); void q.offsetWidth; q.classList.remove('under', 'sunk'); el.style.transform = ''; el.classList.add(el._r.up ? 'out-u' : 'out-r'); setTimeout(() => el.remove(), 420); sb(q); chromeUi();
 }
-const ORD = ['Home', 'Private', 'Managed', 'Global', 'Funds', 'Allocate', 'Club', 'Portfolio'];
+const ORD = ['Home', 'Funds', 'Managed', 'Global', 'Private', 'Allocate', 'Club', 'Portfolio'];
 function home(key) {
   closeSheet(); const olds = stack, o = olds.pop(), d = o ? ORD.indexOf(key.split(':')[0]) - ORD.indexOf(o.dataset.key.split(':')[0]) : 0; olds.forEach(e => e.remove()); tab = tabOf(key); const el = build(key); stack = [el];
   $('#tabs').classList.remove('hide'); show(el, d > 0 ? 'in-tr' : d < 0 ? 'in-tl' : 'in-f'); if (o) { slideInd(o, el); o.classList.add(d > 0 ? 'out-tl' : d < 0 ? 'out-tr' : 'out-f'); setTimeout(() => o.remove(), 300); } if (S.net !== 'normal' && booted) skeleton(el); }
-const tabOf = k => /^(Private|Managed|Global|Funds)/.test(k) ? 'Invest' : k.split(':')[0];
+const tabOf = k => /^(Private|Managed|Global|Funds|Income|Diversify|Abroad)/.test(k) ? 'Invest' : k.split(':')[0];
 /* the line under a tab strip slides from the old tab to the new one */
 function slideInd(o, el) { const a = o.querySelectorAll('.tb'), b = el.querySelectorAll('.tb'); b.forEach((t, i) => { const x = a[i] && a[i].querySelector('[aria-pressed=true]'), y = t.querySelector('[aria-pressed=true]'); if (!x || !y || a[i].children.length !== t.children.length || x.offsetLeft === y.offsetLeft) return; y.style.cssText += `;--fx:${x.offsetLeft - y.offsetLeft}px;--fw:${x.offsetWidth / y.offsetWidth}`; y.classList.add('mv'); }); }
 const plain = h => h.replace(/id="c\d+"/g, '');
@@ -134,7 +136,7 @@ function chromeUi() {
   let f = $('#fab'); f && f.remove(); if (S.stw && S.fab !== 'off' && r.tab && (tab === 'Home' || tab === 'Portfolio')) $('#screen').insertAdjacentHTML('beforeend', `<button id="fab" class="${S.fab}" aria-label="Ask Steward" data-go="Steward">${ic('star-four-f')}${S.fab === 'icon' ? '' : 'Ask Steward'}</button>`);
   if (window.syncPanel) syncPanel();
 }
-A.tab = n => home(n === 'Invest' ? (U.inv || 'Private') : n);
+A.tab = n => home(n === 'Invest' ? (U.inv || 'Funds') : n);
 A.back = () => cur()._r.onBack ? cur()._r.onBack() : back();
 A.set = v => { const i = v.indexOf('='); U[v.slice(0, i)] = v.slice(i + 1); refresh(false); };
 A.st = v => { const i = v.indexOf('='); let x = v.slice(i + 1); S[v.slice(0, i)] = x === 'true' ? true : x === 'false' ? false : x; save(); refresh(); };
@@ -143,7 +145,7 @@ A.close = () => closeSheet();
 A.tog = (k, el) => { U[k] = !on(k, el.dataset.d === '1'); el.setAttribute('aria-pressed', U[k]); };
 /* a flow can end on an inner page: put the right tab beneath it, so Back always leads somewhere */
 const rootFor = k => ({ private:'Private', global:'Global', club:'Club', gold:'Home', silver:'Home', terra:'Home', esop:'Portfolio', dusk:'Allocate' })[themeOf(k)] || tab || 'Home';
-const rootKey = r => r === 'Invest' ? U.inv || 'Private' : ORD.includes(r) ? r : 'Home';
+const rootKey = r => r === 'Invest' ? U.inv || 'Funds' : ORD.includes(r) ? r : 'Home';
 A.finish = k => { k = k || 'Portfolio'; stack.slice(0, -1).forEach(e => e.remove()); stack = stack.slice(-1); if (ORD.includes(k.split(':')[0])) return home(k); home(rootKey(rootFor(k))); go(k); };
 const on = (k, d) => k in U ? U[k] : d;
 const tog = (k, d) => `<button class="tog" data-a="tog|${k}" data-d="${d ? 1 : 0}" aria-pressed="${!!on(k, d)}" aria-label="Toggle"></button>`;
@@ -152,7 +154,7 @@ document.addEventListener('input', e => { if (e.target.type === 'range') rv(e.ta
 const I = {};
 
 /* ---------- sheet and toast ---------- */
-function sheet(title, html, right = '') { closeSheet(); $('#screen').insertAdjacentHTML('beforeend', `<div id="veil" class="veil" data-a="close"></div><div id="sheet" class="sheet ${cur() ? cur().className.match(/t-\w+/)?.[0] || '' : ''}" role="dialog" aria-label="${esc(title)}"><div class="grab"><div class="gb"></div><div class="sh"><h2>${title}</h2>${right}<button class="ic" data-a="close" aria-label="Close">${ic('x')}</button></div></div><div class="sb">${html}</div></div>`); const s = $('#sheet'); s.querySelectorAll('.ch').forEach(drawChart); s.querySelectorAll('input[type=range]').forEach(rv);
+function sheet(title, html, right = '') { closeSheet(); $('#screen').insertAdjacentHTML('beforeend', `<div id="veil" class="veil" data-a="close"></div><div id="sheet" class="sheet ${cur() ? (cur().className.match(/\b(t|s)-\w+/g) || []).join(' ') : ''}" role="dialog" aria-label="${esc(title)}"><div class="grab"><div class="gb"></div><div class="sh"><h2>${title}</h2>${right}<button class="ic" data-a="close" aria-label="Close">${ic('x')}</button></div></div><div class="sb">${html}</div></div>`); const s = $('#sheet'); s.querySelectorAll('.ch').forEach(drawChart); s.querySelectorAll('input[type=range]').forEach(rv);
   let y0 = null, d = 0; const g = s.querySelector('.grab'); g.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; y0 = e.clientY; g.setPointerCapture(e.pointerId); s.style.transition = 'none'; s.style.animation = 'none'; }); g.addEventListener('pointermove', e => { if (y0 === null) return; d = Math.max(0, e.clientY - y0); s.style.transform = `translateY(${d}px)`; }); const up = () => { if (y0 === null) return; y0 = null; s.style.transition = ''; if (d > 80) closeSheet(); else s.style.transform = ''; d = 0; }; g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up); }
 function closeSheet() { const v = $('#veil'), s = $('#sheet'); [v, s].forEach(e => { if (!e) return; e.removeAttribute('id'); e.style.animation = ''; e.classList.add('bye'); setTimeout(() => e.remove(), 280); }); }
 let toT; function toast(m, i = 'check-circle') { $('#toast')?.remove(); $('#screen').insertAdjacentHTML('beforeend', `<div id="toast" class="${cur()?._r.tab ? '' : 'low'}" role="status">${ic(i)}<span>${esc(m)}</span></div>`); clearTimeout(toT); toT = setTimeout(() => { const t = $('#toast'); if (t) { t.classList.add('bye'); setTimeout(() => t.remove(), 280); } }, 2600); }
