@@ -31,7 +31,6 @@ const nrc7 = () => ab7() ? `<div class="nrk7"><span class="w1"><b>Your NRI accou
 
 /* Home's Diversify tiles open the refined pages */
 const DVW7 = { re:'Diversify:re', gold:'Diversify:au', ag:'Diversify:ag', fd:'Income:fd', bond:'Income:bd', nri:'Abroad:pr' }; DV7.forEach(d => { if (DVW7[d[0]]) d[3] = 'Wide:' + DVW7[d[0]]; });
-{ const o = P.Home; P.Home = () => { const r = o(); if (V.ver === 7) return r; const t = document.createElement('template'); t.innerHTML = r.html; t.content.querySelector('.dv7')?.insertAdjacentHTML('afterend', nrc7()); r.html = t.innerHTML; return r; }; }
 
 /* ---------- search finds pages too, not only names ---------- */
 const SRX7 = [['bond', 'Bonds', 'Lend to the government and to companies', 'Wide:Income:bd', 'bond bonds fixed income government lend interest debt'], ['fd', 'Fixed deposits', 'A fixed rate, for a fixed time', 'Wide:Income:fd', 'fd fds fixed deposit deposits income bank interest'], ['au', 'Gold', 'ETFs, and digital gold in a vault', 'Wide:Diversify:au', 'gold etf digital vault sovereign diversify'], ['ag', 'Silver', 'ETFs, held in a vault', 'Wide:Diversify:ag', 'silver etf diversify'], ['re', 'Real estate', 'Offices and malls, through REITs', 'Wide:Diversify:re', 'real estate reit reits property office mall rent diversify'], ['inf', 'Infrastructure', 'Power lines and toll roads, through InvITs', 'Wide:Diversify:in', 'infrastructure invit invits roads power toll diversify'],
