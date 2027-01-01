@@ -284,3 +284,8 @@ span.wh7:where(.s-home,.s-home *){display:flex;align-items:center}
 .b6:where(.s-home,.s-home *) .big,.b6:where(.s-home,.s-home *) .mxt>button b{margin:4px 0}
 .b6:where(.s-home,.s-home *) .nd6{margin-top:16px}
 }
+.v6:where(.s-home,.s-home *) .mv7s,.v6:where(.s-home,.s-home *) .sec.mv7s{position:relative;z-index:2;margin:-116px 20px 0!important;padding:20px 16px 4px;background:#fff;border-radius:2px;box-shadow:0 1px 2px #0000000a,0 8px 24px #00122d1f}
+.mv7s:where(.s-home,.s-home *) .r5 em{font:500 14px/20px var(--sans);background:#000;color:#fff;border-radius:2px;padding:6px 12px}
+.v6:where(.s-home,.s-home *) .mv7s .r5{padding:12px 0}
+.b6:where(.s-home,.s-home *) .hn6:has(h1:only-child) h1{margin-bottom:0}
+.gx6.lo7:where(.s-home,.s-home *){margin-top:24px}

@@ -16,7 +16,8 @@ const fact7_p = id => est7() ? FACT7[id] : (JOB[id] || FACT7[id]) + '.';
 
 /* ---------- the top: title, people, tabs ---------- */
 const head7 = () => { const t = tab7(), n = isNew(); return `<div class="th"><h1>Portfolio</h1>${n ? '' : `<button class="ic" data-a="hide" aria-label="${S.hide ? 'Show' : 'Hide'} amounts">${ic(S.hide ? 'eye-closed' : 'eye')}</button>`}</div>${phPf() > 1 && !n && LV7[lv7()].fam && !rvOn() ? (U.rvn ? whoBar().replace('class="who"', 'class="who wn8"') : whoBar()) : ''}${T7().length && !n ? `<div class="tb ${T7().length > 3 ? 'f4' : ''}">${T7().map(x => `<button data-a="ptb|${x}" aria-pressed="${x === t}">${x}</button>`).join('')}</div>` : ''}`; };
-const pill7 = () => S.user === 'full' ? `<button class="bp7 ${U.oj ? 'mv9' : ''}" role="switch" data-a="only" aria-checked="${!!S.only}" aria-label="Show Billions only"><span>${S.only ? 'Billions only' : 'Everything'}</span><i></i></button>` : '';
+const CUD_p = '<svg class="cud" width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M80 176l48 48 48-48"/><path d="M80 80l48-48 48 48"/></svg>';
+const pill7 = () => S.user === 'full' ? `<button class="bp7 ${U.oj ? 'mv9' : ''}" data-a="only" aria-label="${S.only ? 'Billions only. Show everything' : 'Everything. Show Billions only'}"><span class="${S.only ? 'bo9' : ''}">${S.only ? 'Billions only' : 'Everything'}</span>${CUD_p}</button>` : '';
 const eye7 = () => `<button class="ey7" data-a="hide" aria-label="${S.hide ? 'Show' : 'Hide'} amounts">${ic(S.hide ? 'eye-closed' : 'eye')}</button>`;
 /* the plus beside a total adds more of what that tab counts */
 const add7 = (to, l) => `<button class="ad7" data-go="${to}" aria-label="${l}"><span>${ic('plus', 's16')}</span></button>`;
