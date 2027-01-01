@@ -25,8 +25,8 @@ const ITEMS = [
   F('hdfcflexi','HDFC Flexi Cap Fund','mf','Flexi cap',{by:'HDFC',r:21,r1:10.4,r5:23.8,bm:16.2,min:500,price:1918.2,p:.51,score:89,risk:'Very high',held:21.2*L,inv:14.5*L,d:'A large flexi cap fund with a value tilt.'}),
   F('icicilarge','ICICI Prudential Large Cap Fund','mf','Large cap',{by:'ICICI',r:17.4,r1:8.4,r5:18.9,bm:14.3,min:500,price:112.6,p:.38,score:86,risk:'Very high',d:'India’s 100 biggest companies, actively picked.'}),
   F('motilal','Motilal Oswal Midcap Fund','mf','Mid cap',{by:'Motilal Oswal',r:25.8,r1:6.1,r5:27.2,bm:20.1,min:500,price:104.9,p:-.22,score:84,risk:'Very high',d:'A concentrated bet on about 30 mid-sized companies.'}),
-  F('nippon','Nippon India Small Cap Fund','mf','Small cap',{by:'Nippon',r:23.9,r1:2.8,r5:29.4,bm:21.6,min:100,price:178.3,p:-.31,score:82,risk:'Very high',held:12.9*L,inv:8.2*L,d:'A widely spread small cap fund. Best for 7+ years.'}),
-  F('icicimulti','ICICI Prudential Multi-Asset Fund','mf','Hybrid',{by:'ICICI',r:18.7,r1:12.9,r5:20.4,bm:13.4,min:500,price:812.4,p:.12,score:88,risk:'High',held:14.6*L,inv:11*L,d:'Equity, debt and gold in one fund.'}),
+  F('nippon','Nippon India Small Cap Fund','mf','Small cap',{by:'Nippon',r:23.9,r1:2.8,r5:29.4,bm:21.6,min:100,price:178.3,p:-.31,score:82,risk:'Very high',held:20*L,inv:12.7*L,d:'A widely spread small cap fund. Best for 7+ years.'}),
+  F('icicimulti','ICICI Prudential Multi-Asset Fund','mf','Hybrid',{by:'ICICI',r:18.7,r1:12.9,r5:20.4,bm:13.4,min:500,price:812.4,p:.12,score:88,risk:'High',held:21.6*L,inv:16.3*L,d:'Equity, debt and gold in one fund.'}),
   F('mirae','Mirae Asset Large Cap Fund','mf','Large cap',{by:'Mirae',r:12.9,r1:5.2,r5:14.6,bm:14.3,min:500,price:118.2,p:.3,score:61,risk:'Very high',held:16.8*L,inv:12*L,d:'A steady large cap fund that has lagged lately.'}),
   F('hdfcbond','HDFC Corporate Bond Fund','mf','Debt',{by:'HDFC',r:7.6,r1:8.1,r5:6.4,bm:7.1,min:100,price:33.1,p:.02,score:80,risk:'Low',held:9.4*L,inv:8.1*L,d:'High-rated company bonds.'}),
   // SIF and Cat III
