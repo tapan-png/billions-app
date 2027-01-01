@@ -289,3 +289,22 @@ span.wh7:where(.s-home,.s-home *){display:flex;align-items:center}
 .v6:where(.s-home,.s-home *) .mv7s .r5{padding:12px 0}
 .b6:where(.s-home,.s-home *) .hn6:has(h1:only-child) h1{margin-bottom:0}
 .gx6.lo7:where(.s-home,.s-home *){margin-top:24px}
+.v6:where(.s-home,.s-home *) .tn7{width:100%;margin-top:12px}
+.v6:where(.s-home,.s-home *) .eo7{margin-top:16px;border:1px solid var(--line);border-radius:2px;padding:0 16px}
+.eo7:where(.s-home,.s-home *)>button:first-child{display:flex;gap:16px;align-items:center;width:100%;padding:20px 0;text-align:left}
+.eo7:where(.s-home,.s-home *) img{width:48px;height:48px;border-radius:6px;object-fit:contain;box-shadow:0 1px 2px #0000000a,0 4px 16px #0000000f}
+.eo7:where(.s-home,.s-home *) small{display:block;font:400 12px/16px var(--sans);color:var(--sec)}
+.eo7:where(.s-home,.s-home *) strong{display:block;font:400 28px/36px var(--serif)}
+.v6:where(.s-home,.s-home *) .eo7 .r5{border-top:1px dotted #cfcfcf}
+.eo7:where(.s-home,.s-home *) .hot .ai{background:#000;color:#fff}
+.rd7:where(.s-home,.s-home *){position:relative;height:8px;margin:24px 0 40px;border-radius:99px;background:#ececec}
+.rd7:where(.s-home,.s-home *)>i{position:absolute;left:0;top:0;height:100%;border-radius:99px;background:var(--b1)}
+.rd7:where(.s-home,.s-home *) span{position:absolute;top:16px;transform:translateX(-50%);font:400 12px/16px var(--sans);color:var(--sec);white-space:nowrap}
+.rd7:where(.s-home,.s-home *) span:last-child{transform:translateX(-100%)}
+.rd7:where(.s-home,.s-home *) u{position:absolute;left:50%;top:-14px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#8a8a8a}
+.rd7:where(.s-home,.s-home *) .on u{background:#fff}
+.rd7:where(.s-home,.s-home *) span:last-child u{left:auto;right:2px}
+.rd7:where(.s-home,.s-home *) .on{color:#000;font-weight:500}
+.v6:where(.s-home,.s-home *) .tn7.ol7{background:#fff;color:#000;box-shadow:inset 0 0 0 1px #000}
+.lv5:where(.s-home,.s-home *){grid-template-columns:repeat(6,1fr);gap:2px}
+.lv5:where(.s-home,.s-home *) button{font-size:12px;min-width:0}

@@ -8,7 +8,7 @@ const DEF = { lv:'est', hs:'usual', mft:'on', calls:'on', nfo:'open', res:'IN', 
   mem:'active', city:'Mumbai', tbl:'open', code:'valid', passes:2, cur:'INR', season:false, taxs:12750, goals:1, nom:false, t_stk:true, t_mf:true, t_nps:true, t_bank:true, t_gold:true,
   pol:'file', term:'none', hlth:'none', spd:'normal', fab:'label', stI:false, gsip:false, bh:true, bsip:false, fdh:false, fdw:'no', fdk:false, nriS:'none', nrc:'UAE',
   /* Portfolio and Invest, see join.js */
-  who:'est', xp:'ask', pmst:'no', only:false, tp:'model', tpg:1, fire:'ok', epf:false, prop:false, gt:false, reb:true, cr:true, late:false, low:false, ml:false, bp:false, eth:'no', ubv:'new' };
+  who:'ten', xp:'ask', pmst:'no', only:false, tp:'model', tpg:1, fire:'ok', epf:false, prop:false, gt:false, reb:true, cr:true, late:false, low:false, ml:false, bp:false, eth:'no', ubv:'new' };
 let S = structuredClone(DEF);
 try { Object.assign(S, JSON.parse(localStorage.getItem('billionsV4') || '{}')); } catch (e) {}
 const save = () => { try { localStorage.setItem('billionsV4', JSON.stringify(S)); } catch (e) {} };
